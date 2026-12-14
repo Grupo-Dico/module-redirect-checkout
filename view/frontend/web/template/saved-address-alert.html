@@ -1,0 +1,18 @@
+<div class="redirect-checkout-saved-alert message warning" role="alert" data-bind="visible: isVisible()">
+    <!-- ko if: result() -->
+    <p data-bind="i18n: '¡Por el momento, no contamos con entregas en tu código postal! Puedes editar tu dirección de entrega, redirigirte al portal correspondiente o contactar con un asesor.'"></p>
+    <div class="redirect-checkout-card__actions">
+        <button type="button" class="action secondary" data-bind="click: editAddress">
+            <span data-bind="i18n: 'Editar dirección'"></span>
+        </button>
+        <!-- ko if: canRedirect() -->
+        <button type="button" class="action secondary" data-bind="click: redirect">
+            <span data-bind="i18n: 'Redirigir'"></span>
+        </button>
+        <!-- /ko -->
+        <button type="button" class="action primary" data-bind="click: contactAdvisor">
+            <span data-bind="i18n: 'Contactar con asesor'"></span>
+        </button>
+    </div>
+    <!-- /ko -->
+</div>

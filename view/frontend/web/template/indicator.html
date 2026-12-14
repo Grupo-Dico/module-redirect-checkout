@@ -1,0 +1,10 @@
+<div class="redirect-checkout-indicator" data-bind="visible: isVisible()">
+    <span class="redirect-checkout-indicator__text">
+        <span data-bind="i18n: 'Entrega en'"></span>
+        <strong data-bind="text: city()"></strong>
+    </span>
+    <!-- ko if: canChange() -->
+    <span class="redirect-checkout-indicator__sep">·</span>
+    <a href="#cambiar-cp" class="redirect-checkout-indicator__change" data-bind="click: change, i18n: 'Cambiar código postal'"></a>
+    <!-- /ko -->
+</div>

@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="redirect_checkout" translate="label" type="text" sortOrder="920" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Validación de código postal</label>
+            <tab>sales</tab>
+            <resource>GDMexico_RedirectCheckout::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Activar validación temprana de CP</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Con "No" se conserva el flujo anterior (LeanCommerce_Sepomex).</comment>
+                </field>
+                <field id="enforce" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Bloquear envío sin cobertura</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>No: solo muestra avisos y escribe en log. Sí: el navegador y el servidor rechazan direcciones con CP que no sea caso 1.</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="exclusion_requires_tablerate" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Exigir tablerate en portales excluidos</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Sí conserva el comportamiento anterior: un portal en exclusion_url sin tablerate para el CP se trata como caso 3.</comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="log_dedupe_minutes" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Ventana de deduplicación del registro (minutos)</label>
+                    <comment>0 desactiva la deduplicación. Se deduplica por IP + CP + tipo + store.</comment>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="rate_limit_per_minute" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Límite de consultas por IP y minuto</label>
+                    <comment>0 desactiva el límite.</comment>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="allowed_hosts" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Hosts permitidos como destino</label>
+                    <comment>Lista separada por comas. Admite comodín al inicio, por ejemplo *.dico.com.mx. Vacío permite cualquier host.</comment>
+                </field>
+            </group>
+            <group id="transfer" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Traslado de carrito</label>
+                <field id="cart_transfer_enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Copiar carrito entre zonas del mismo dominio (caso 2a)</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>No: el caso 2a se presenta como compra nueva, igual que 2b.</comment>
+                </field>
+            </group>
+            <group id="ui" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Presentación</label>
+                <field id="home_entry_enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Mostrar captura de CP en home</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="indicator_enabled" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Mostrar indicador "Entrega en {ciudad}"</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="replace_cart_estimation" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Reemplazar la estimación de envío del carrito</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Oculta el formulario de estimación nativo y muestra la consulta de cobertura.</comment>
+                </field>
+            </group>
+            <group id="contact" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Contacto del portal actual (casos 3 y 4)</label>
+                <field id="phone" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Teléfono</label>
+                    <comment>Si queda vacío se usa general/store_information/phone.</comment>
+                </field>
+                <field id="whatsapp_number" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>WhatsApp (con lada país, solo dígitos)</label>
+                    <comment>Ejemplo: 525512345678</comment>
+                </field>
+                <field id="whatsapp_message" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Mensaje inicial de WhatsApp</label>
+                    <comment>Admite {cp}.</comment>
+                </field>
+                <field id="tawk_enabled" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Ofrecer Tawk</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Solo abre el widget del portal actual; requiere Tawk_Widget activo.</comment>
+                </field>
+            </group>
+            <group id="maps" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Zonas y regiones</label>
+                <field id="regions_map" translate="label comment" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Regiones (por host)</label>
+                    <comment><![CDATA[Una línea por región: <code>host|Nombre|teléfono|whatsapp</code>. Ejemplo: <code>bajio.dico.com.mx|Bajío|4421234567|524421234567</code>. El host se escribe sin "www.". Teléfono y WhatsApp son opcionales y se usan en el caso 2b.]]></comment>
+                </field>
+                <field id="zones_map" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Zonas (host y store code)</label>
+                    <comment><![CDATA[Una línea por zona: <code>host/store_code|Nombre</code>. Ejemplo: <code>bajio.dico.com.mx/pacifico|Pacífico</code>.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

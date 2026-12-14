@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="columns.top">
+            <block class="GDMexico\RedirectCheckout\Block\Widget" name="redirect.checkout.home" after="redirect.checkout.indicator">
+                <arguments>
+                    <argument name="scope" xsi:type="string">redirect-checkout-home</argument>
+                    <argument name="feature" xsi:type="string">home_entry</argument>
+                    <argument name="jsLayout" xsi:type="array">
+                        <item name="components" xsi:type="array">
+                            <item name="redirect-checkout-home" xsi:type="array">
+                                <item name="component" xsi:type="string">GDMexico_RedirectCheckout/js/view/coverage-form</item>
+                                <item name="config" xsi:type="array">
+                                    <item name="context" xsi:type="string">home</item>
+                                </item>
+                            </item>
+                        </item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

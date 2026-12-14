@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <redirect_checkout>
+            <general>
+                <enabled>0</enabled>
+                <enforce>0</enforce>
+                <exclusion_requires_tablerate>1</exclusion_requires_tablerate>
+                <log_dedupe_minutes>30</log_dedupe_minutes>
+                <rate_limit_per_minute>30</rate_limit_per_minute>
+                <allowed_hosts>*.dico.com.mx,dico.com.mx</allowed_hosts>
+            </general>
+            <transfer>
+                <cart_transfer_enabled>1</cart_transfer_enabled>
+            </transfer>
+            <ui>
+                <home_entry_enabled>1</home_entry_enabled>
+                <indicator_enabled>1</indicator_enabled>
+                <replace_cart_estimation>1</replace_cart_estimation>
+            </ui>
+            <contact>
+                <tawk_enabled>1</tawk_enabled>
+                <whatsapp_message>Hola, necesito ayuda con mi código postal {cp}</whatsapp_message>
+            </contact>
+        </redirect_checkout>
+    </default>
+</config>

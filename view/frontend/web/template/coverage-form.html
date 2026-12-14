@@ -1,0 +1,84 @@
+<div class="redirect-checkout-coverage"
+     data-bind="visible: isVisible(), css: 'redirect-checkout-coverage--' + context">
+    <div class="redirect-checkout-coverage__head">
+        <h3 class="redirect-checkout-coverage__title" data-bind="i18n: '¿Dónde recibirás tus muebles?'"></h3>
+        <p class="redirect-checkout-coverage__subtitle"
+           data-bind="i18n: 'Consulta productos, precios y entrega para tu domicilio.'"></p>
+    </div>
+
+    <form class="redirect-checkout-coverage__form" novalidate="novalidate" data-bind="submit: consult">
+        <label class="label" data-bind="attr: {for: inputId}, i18n: 'Código postal de entrega'"></label>
+        <div class="redirect-checkout-coverage__row">
+            <input type="text"
+                   class="input-text"
+                   inputmode="numeric"
+                   maxlength="5"
+                   autocomplete="postal-code"
+                   data-bind="value: zip, valueUpdate: 'input', attr: {id: inputId}, enable: !loading()"/>
+            <button type="submit"
+                    class="action primary redirect-checkout-coverage__submit"
+                    data-bind="enable: !loading(), css: {'_loading': loading()}">
+                <span data-bind="i18n: 'Consultar cobertura'"></span>
+            </button>
+        </div>
+    </form>
+
+    <!-- ko if: error() -->
+    <div class="message error" role="alert"><div data-bind="text: error"></div></div>
+    <!-- /ko -->
+
+    <!-- ko if: result() -->
+    <div data-bind="css: cardClass()" role="status" aria-live="polite">
+
+        <!-- ko if: caseIs('1') -->
+        <strong class="redirect-checkout-card__title" data-bind="i18n: '¡Tenemos cobertura en tu zona!'"></strong>
+        <p class="redirect-checkout-card__text">
+            <span data-bind="i18n: 'CP'"></span>
+            <span data-bind="text: result().zip"></span>
+            <!-- ko if: locationLabel() -->
+            · <span data-bind="text: locationLabel()"></span>
+            <!-- /ko -->
+        </p>
+        <!-- /ko -->
+
+        <!-- ko if: isTransfer() -->
+        <strong class="redirect-checkout-card__title"
+                data-bind="i18n: '¡Tu código postal corresponde a otra zona de entrega!'"></strong>
+        <p class="redirect-checkout-card__text"
+           data-bind="i18n: 'Te llevaremos al sitio correspondiente a tu ubicación, para consultar productos, precios y disponibilidad en tu zona. O actualiza tu código postal'"></p>
+        <div class="redirect-checkout-card__actions">
+            <button type="button" class="action primary" data-bind="click: goToZone">
+                <span data-bind="i18n: 'Ir a mi zona de entrega'"></span>
+            </button>
+            <button type="button" class="action secondary" data-bind="click: contactAdvisor">
+                <span data-bind="i18n: 'Consultar con un asesor'"></span>
+            </button>
+        </div>
+        <!-- /ko -->
+
+        <!-- ko if: caseIs('3') -->
+        <strong class="redirect-checkout-card__title"
+                data-bind="i18n: '¡Por el momento, no contamos con entregas en tu código postal!'"></strong>
+        <p class="redirect-checkout-card__text"
+           data-bind="i18n: 'Puedes ingresar otro código postal ó contactar a uno de nuestros asesores para evaluar alternativas de entrega en tu zona.'"></p>
+        <div class="redirect-checkout-card__actions">
+            <button type="button" class="action primary" data-bind="click: contactAdvisor">
+                <span data-bind="i18n: 'Contactar Asesor'"></span>
+            </button>
+        </div>
+        <!-- /ko -->
+
+        <!-- ko if: caseIs('4') -->
+        <strong class="redirect-checkout-card__title" data-bind="i18n: '¡No encontramos tu código postal!'"></strong>
+        <p class="redirect-checkout-card__text"
+           data-bind="i18n: 'Verifica que los cinco dígitos sean correctos. Si necesitas ayuda, uno de nuestros asesores puede apoyarte. O actualiza tu código postal'"></p>
+        <div class="redirect-checkout-card__actions">
+            <button type="button" class="action primary" data-bind="click: contactAdvisor">
+                <span data-bind="i18n: 'Contactar Asesor'"></span>
+            </button>
+        </div>
+        <!-- /ko -->
+
+    </div>
+    <!-- /ko -->
+</div>

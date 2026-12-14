@@ -1,0 +1,16 @@
+<?php
+/**
+ * @author GDMexico Team
+ * @package GDMexico_RedirectCheckout
+ * @copyright Copyright (c) 2026 GDMexico.
+ *
+ * @var \GDMexico\RedirectCheckout\Block\Widget $block
+ */
+$scope = (string)$block->getData('scope');
+?>
+<div class="redirect-checkout-widget" data-bind="scope: '<?= $block->escapeHtmlAttr($scope) ?>'">
+    <!-- ko template: getTemplate() --><!-- /ko -->
+</div>
+<script type="text/x-magento-init">
+    {"*": {"Magento_Ui/js/core/app": <?= /* @noEscape */ $block->getJsLayout() ?>}}
+</script>

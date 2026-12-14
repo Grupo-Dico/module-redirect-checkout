@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="GDMexico\RedirectCheckout\Api\ValidationInterface"
+                type="GDMexico\RedirectCheckout\Model\Validation"/>
+    <type name="Magento\Checkout\Model\ShippingInformationManagement">
+        <plugin name="gdmexico_redirect_checkout_shipping_guard"
+                type="GDMexico\RedirectCheckout\Plugin\ShippingGuard"
+                sortOrder="50"/>
+    </type>
+    <type name="Magento\Checkout\Model\GuestShippingInformationManagement">
+        <plugin name="gdmexico_redirect_checkout_guest_shipping_guard"
+                type="GDMexico\RedirectCheckout\Plugin\ShippingGuard"
+                sortOrder="50"/>
+    </type>
+</config>
