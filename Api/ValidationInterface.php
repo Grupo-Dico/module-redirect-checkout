@@ -18,10 +18,13 @@ interface ValidationInterface
     /**
      * Clasifica un código postal respecto al portal actual (casos 1, 2a, 2b, 3 y 4).
      *
+     * Devuelve un objeto JSON serializado como texto. Magento REST convierte los arreglos
+     * asociativos en listas y perdería los nombres de los campos.
+     *
      * @param string $zip
      * @param string $context home|checkout|cart|saved_address
-     * @return array
+     * @return string
      * @throws \Magento\Framework\Webapi\Exception
      */
-    public function validate(string $zip, string $context = self::CONTEXT_CHECKOUT): array;
+    public function validate(string $zip, string $context = self::CONTEXT_CHECKOUT): string;
 }

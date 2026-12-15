@@ -86,7 +86,20 @@ class Validation implements ValidationInterface
     /**
      * @inheritdoc
      */
-    public function validate(string $zip, string $context = self::CONTEXT_CHECKOUT): array
+    public function validate(string $zip, string $context = self::CONTEXT_CHECKOUT): string
+    {
+        return (string)json_encode($this->validateArray($zip, $context), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+
+    /**
+     * Misma consulta que validate(), con el resultado como arreglo.
+     *
+     * @param string $zip
+     * @param string $context
+     * @return array
+     * @throws \Magento\Framework\Webapi\Exception
+     */
+    public function validateArray(string $zip, string $context = self::CONTEXT_CHECKOUT): array
     {
         if (!$this->config->isEnabled()) {
             return ['case' => 'disabled'];
@@ -112,7 +125,7 @@ class Validation implements ValidationInterface
         $zip = trim($zip);
         $store = $this->storeManager->getStore();
         $storeCode = (string)$store->getCode();
-        $current = PortalKey::parse((string)$store->getBaseUrl(UrlInterface::URL_TYPE_WEB));
+        $current = PortalKey::parse((string)$store->getBaseUrl(UrlInterface::URL_TYPE_LINK));
         $result = ['case' => self::CASE_UNKNOWN, 'zip' => $zip, 'portal_key' => $current['key'] ?? ''];
 
         if (!preg_match('/^\d{5}$/', $zip) || $current === null) {

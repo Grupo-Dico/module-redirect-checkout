@@ -98,7 +98,7 @@ class Transfer implements HttpPostActionInterface
         }
 
         $current = PortalKey::parse(
-            (string)$this->storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_WEB)
+            (string)$this->storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_LINK)
         );
         $zone = $current !== null ? $this->labels->zone($current['key'], $current['code']) : '';
         $this->messageManager->addSuccessMessage(

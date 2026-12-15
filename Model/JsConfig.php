@@ -34,7 +34,7 @@ class JsConfig
             return ['enabled' => false];
         }
         $store = $this->storeManager->getStore();
-        $current = PortalKey::parse((string)$store->getBaseUrl(UrlInterface::URL_TYPE_WEB));
+        $current = PortalKey::parse((string)$store->getBaseUrl(UrlInterface::URL_TYPE_LINK));
 
         return [
             'enabled' => true,
@@ -43,7 +43,7 @@ class JsConfig
             'portalKey' => $current['key'] ?? '',
             'storeCode' => (string)$store->getCode(),
             'transferPath' => 'redirectcheckout/cart/transfer',
-            'homeUrl' => (string)$store->getBaseUrl(UrlInterface::URL_TYPE_WEB),
+            'homeUrl' => (string)$store->getBaseUrl(UrlInterface::URL_TYPE_LINK),
             'homeEntry' => $this->config->flag('ui/home_entry_enabled'),
             'indicator' => $this->config->flag('ui/indicator_enabled'),
             'replaceCartEstimation' => $this->config->flag('ui/replace_cart_estimation'),

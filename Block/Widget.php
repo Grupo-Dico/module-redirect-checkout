@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace GDMexico\RedirectCheckout\Block;
 
 use GDMexico\RedirectCheckout\Model\JsConfig;
+use Magento\Checkout\Model\Session as CheckoutSession;
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
 
@@ -26,10 +27,18 @@ class Widget extends Template
     /** @var JsConfig */
     private $jsConfig;
 
-    public function __construct(Context $context, JsConfig $jsConfig, array $data = [])
-    {
+    /** @var CheckoutSession */
+    private $checkoutSession;
+
+    public function __construct(
+        Context $context,
+        JsConfig $jsConfig,
+        CheckoutSession $checkoutSession,
+        array $data = []
+    ) {
         parent::__construct($context, $data);
         $this->jsConfig = $jsConfig;
+        $this->checkoutSession = $checkoutSession;
     }
 
     /**
@@ -61,7 +70,7 @@ class Widget extends Template
         $enabled = [
             'home_entry' => !empty($config['homeEntry']),
             'indicator' => !empty($config['indicator']),
-            'cart' => true,
+            'cart' => $feature === 'cart' && (int)$this->checkoutSession->getQuote()->getItemsCount() > 0,
         ];
         if (isset($enabled[$feature]) && !$enabled[$feature]) {
             return '';

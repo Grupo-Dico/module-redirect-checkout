@@ -43,7 +43,12 @@ final class PortalKey
         if ($parts === false || empty($parts['host'])) {
             return null;
         }
-        $segments = array_values(array_filter(explode('/', (string)($parts['path'] ?? '')), 'strlen'));
+        $segments = array_values(array_filter(
+            explode('/', (string)($parts['path'] ?? '')),
+            static function (string $segment): bool {
+                return $segment !== '' && strtolower($segment) !== 'index.php';
+            }
+        ));
         $code = isset($segments[0]) ? strtolower($segments[0]) : '';
         $host = self::normalizeHost($parts['host']);
 
