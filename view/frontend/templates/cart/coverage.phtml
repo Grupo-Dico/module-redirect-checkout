@@ -1,0 +1,18 @@
+<?php
+/**
+ * @author GDMexico Team
+ * @package GDMexico_RedirectCheckout
+ * @copyright Copyright (c) 2026 GDMexico.
+ *
+ * El componente se mueve dentro de "Estimación de envío" (#block-summary) y oculta el formulario
+ * nativo de estimación. El bloque nativo se conserva en el DOM porque define window.checkoutConfig.
+ *
+ * @var \GDMexico\RedirectCheckout\Block\CartCoverage $block
+ */
+?>
+<div class="redirect-checkout-widget redirect-checkout-widget--cart" data-bind="scope: 'redirect-checkout-cart'">
+    <!-- ko template: getTemplate() --><!-- /ko -->
+</div>
+<script type="text/x-magento-init">
+    {"*": {"Magento_Ui/js/core/app": <?= /* @noEscape */ $block->getJsLayout() ?>}}
+</script>

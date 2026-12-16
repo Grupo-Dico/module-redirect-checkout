@@ -14,3 +14,4 @@
 
 ### Cambiado
 - El alcance se limita al checkout: se retiraron la captura en home, el indicador "Entrega en {ciudad}" y el bloque del carrito.
+- Se reincorpora la consulta de cobertura en "Estimación de envío" del carrito según el diseño (página 4).

@@ -103,3 +103,53 @@
 }
 
 
+
+// Carrito: bloque dentro de "Estimación de envío" (diseño DW-416, página 4).
+.redirect-checkout-cart-active {
+    // Formulario nativo de estimación y su texto "Ingresa un código postal…": se ocultan, no se eliminan.
+    #block-shipping #block-summary > *:not(.redirect-checkout-widget--cart) {
+        display: none !important;
+    }
+}
+
+.redirect-checkout-widget--cart {
+    .redirect-checkout-coverage {
+        margin: 0 0 10px;
+    }
+
+    .redirect-checkout-coverage__title {
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+
+    .redirect-checkout-coverage__row .action {
+        line-height: 1.2;
+        white-space: normal;
+    }
+
+    .redirect-checkout-card {
+        border-radius: 3px;
+    }
+
+    .redirect-checkout-card__title--icon {
+        align-items: flex-start;
+        display: flex;
+        gap: 6px;
+    }
+
+    .redirect-checkout-icon {
+        flex: 0 0 18px;
+        height: 18px;
+        margin-top: 1px;
+        width: 18px;
+    }
+
+    .redirect-checkout-card__actions--cart {
+        align-items: flex-start;
+        flex-direction: column;
+
+        .action.secondary {
+            align-self: flex-end;
+        }
+    }
+}

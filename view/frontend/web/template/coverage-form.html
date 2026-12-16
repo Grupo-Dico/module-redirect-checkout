@@ -27,7 +27,46 @@
     <div class="message error" role="alert"><div data-bind="text: error"></div></div>
     <!-- /ko -->
 
-    <!-- ko if: result() -->
+    <!-- ko if: result() && isCart() -->
+    <div data-bind="css: cardClass()" role="status" aria-live="polite">
+        <!-- ko if: caseIs('1') -->
+        <strong class="redirect-checkout-card__title redirect-checkout-card__title--icon">
+            <svg class="redirect-checkout-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-bind="i18n: '¡Tenemos cobertura en tu zona!'"></span>
+        </strong>
+        <p class="redirect-checkout-card__text">
+            <span data-bind="i18n: 'CP'"></span>
+            <span data-bind="text: result().zip"></span>
+            <!-- ko if: locationLabel() -->
+            · <span data-bind="text: locationLabel()"></span>
+            <!-- /ko -->
+        </p>
+        <!-- /ko -->
+        <!-- ko if: cartNoCoverage() -->
+        <strong class="redirect-checkout-card__title redirect-checkout-card__title--icon">
+            <svg class="redirect-checkout-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 11.1-4.6M18.2 8.3c.2.6.3 1.1.3 1.7 0 4.9-6.5 11-6.5 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span data-bind="i18n: '¡Por el momento, no contamos con entregas en tu código postal!'"></span>
+        </strong>
+        <p class="redirect-checkout-card__text">
+            <span data-bind="i18n: 'CP'"></span>
+            <span data-bind="text: result().zip"></span>.
+            <span data-bind="i18n: 'Puedes editar tu dirección, redirigirte al portal correspondiente o contactar con un asesor.'"></span>
+        </p>
+        <div class="redirect-checkout-card__actions redirect-checkout-card__actions--cart">
+            <!-- ko if: isTransfer() -->
+            <button type="button" class="action secondary" data-bind="click: goToZone">
+                <span data-bind="i18n: 'Redirigir'"></span>
+            </button>
+            <!-- /ko -->
+            <button type="button" class="action primary" data-bind="click: contactAdvisor">
+                <span data-bind="i18n: 'Contactar con asesor'"></span>
+            </button>
+        </div>
+        <!-- /ko -->
+    </div>
+    <!-- /ko -->
+
+    <!-- ko if: result() && !isCart() -->
     <div data-bind="css: cardClass()" role="status" aria-live="polite">
 
         <!-- ko if: caseIs('1') -->

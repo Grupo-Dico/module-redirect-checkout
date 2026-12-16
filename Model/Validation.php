@@ -29,6 +29,7 @@ class Validation implements ValidationInterface
 
     private const CONTEXTS = [
         self::CONTEXT_CHECKOUT,
+        self::CONTEXT_CART,
         self::CONTEXT_SAVED_ADDRESS,
     ];
 

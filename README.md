@@ -16,7 +16,7 @@ Paquete Composer: `gdmexico/module-redirect-checkout`.
 
 Los casos 2a y 2b registran en `sepomex_redirects` (tipo `redirect`) cuando se muestra la oferta de traslado, igual que el flujo anterior.
 
-Alcance: solo el checkout. Sección "2 Dirección de entrega" con el bloque "¿Dónde recibirás tus muebles?"; el formulario de dirección y los métodos de envío se muestran hasta obtener cobertura (caso 1). Alerta en "Método de envío" para direcciones guardadas sin cobertura. No modifica el home, el carrito ni otras páginas.
+Alcance: checkout y "Estimación de envío" del carrito. Sección "2 Dirección de entrega" con el bloque "¿Dónde recibirás tus muebles?"; el formulario de dirección y los métodos de envío se muestran hasta obtener cobertura (caso 1). Alerta en "Método de envío" para direcciones guardadas sin cobertura. En el carrito, el bloque "¿Dónde recibirás tus muebles?" sustituye al formulario nativo de estimación dentro de "Estimación de envío" (con cobertura / sin cobertura, botones "Redirigir" y "Contactar con asesor"). No modifica el home ni otras páginas.
 
 ## Requisitos
 

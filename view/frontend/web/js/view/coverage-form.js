@@ -1,6 +1,6 @@
 /**
- * Bloque "¿Dónde recibirás tus muebles?" del checkout: captura el CP, consulta la cobertura y muestra
- * el caso 1, 2a, 2b, 3 o 4.
+ * Bloque "¿Dónde recibirás tus muebles?": captura el CP, consulta la cobertura y muestra el caso 1, 2a, 2b, 3 o 4.
+ * Contextos: checkout (sección Dirección de entrega) y cart (Estimación de envío del carrito).
  */
 define([
     'uiComponent',
@@ -56,7 +56,11 @@ define([
             if (saved && saved.zip) {
                 this.zip(saved.zip);
             }
-            this.bindFormPostcode();
+            if (this.isCart()) {
+                this.mountInCartEstimation();
+            } else {
+                this.bindFormPostcode();
+            }
             // CP consultado antes en este portal: se revalida al entrar (CA02).
             if (this.zip()) {
                 this.consult();
@@ -78,6 +82,37 @@ define([
             var quoteData = (window.checkoutConfig || {}).quoteData || {};
 
             return !!this.rcConfig.enabled && parseInt(quoteData.is_virtual, 10) !== 1;
+        },
+
+        isCart: function () {
+            return this.context === 'cart';
+        },
+
+        /**
+         * Carrito: cualquier resultado distinto del caso 1 se presenta como "sin cobertura" (diseño, página 4).
+         */
+        cartNoCoverage: function () {
+            return !!this.result() && this.result().case !== '1';
+        },
+
+        /**
+         * Coloca el bloque dentro de "Estimación de envío" y oculta el formulario nativo.
+         * El bloque nativo no se elimina: cart/shipping.phtml define window.checkoutConfig, necesario para los totales.
+         */
+        mountInCartEstimation: function () {
+            var tries = 0;
+
+            (function attempt() {
+                var $own = $('.redirect-checkout-widget--cart'),
+                    $target = $('#block-shipping #block-summary');
+
+                if ($own.length && $target.length) {
+                    $target.prepend($own);
+                    $('body').addClass('redirect-checkout-cart-active');
+                } else if (tries++ < 50) {
+                    setTimeout(attempt, 100);
+                }
+            })();
         },
 
         caseIs: function (id) {
@@ -128,15 +163,19 @@ define([
             coverage.consult(this.rcConfig, zip, this.context).done(function (result) {
                 this.result(result);
                 this.validatedZip = zip;
-                checkoutCoverage.result(result.case);
-                if (result.case === '1') {
-                    prefill(result);
+                if (!this.isCart()) {
+                    checkoutCoverage.result(result.case);
+                    if (result.case === '1') {
+                        prefill(result);
+                    }
                 }
             }.bind(this)).fail(function () {
                 this.result(null);
                 this.error($t('No pudimos consultar tu código postal. Intenta de nuevo.'));
-                // Si el servicio falla no se bloquea la captura de la dirección.
-                checkoutCoverage.result('error');
+                if (!this.isCart()) {
+                    // Si el servicio falla no se bloquea la captura de la dirección.
+                    checkoutCoverage.result('error');
+                }
             }.bind(this)).always(function () {
                 this.loading(false);
             }.bind(this));
