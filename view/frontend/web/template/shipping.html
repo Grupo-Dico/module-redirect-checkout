@@ -48,8 +48,10 @@
                  render="shippingFormTemplate"></div>
         </if>
         <each args="getRegion('before-form')" render=""></each>
-        <!-- Inline address form -->
-        <render if="isFormInline" args="shippingFormTemplate"></render>
+        <!-- Inline address form: con el módulo activo se muestra hasta tener cobertura (caso 1) -->
+        <div class="redirect-checkout-address-form" data-bind="visible: rcShowForm()">
+            <render if="isFormInline" args="shippingFormTemplate"></render>
+        </div>
     </div>
 </li>
 <!--Shipping method template-->
@@ -75,7 +77,8 @@
              class="step-content"
              data-role="content"
              role="tabpanel"
-             aria-hidden="false">
+             aria-hidden="false"
+             data-bind="visible: rcShowMethods()">
             <form id="co-shipping-method-form"
                   class="form methods-shipping"
                   if="rates().length"

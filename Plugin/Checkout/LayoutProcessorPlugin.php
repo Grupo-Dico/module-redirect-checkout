@@ -34,8 +34,17 @@ class LayoutProcessorPlugin
         if (!$this->config->isEnabled()) {
             return $jsLayout;
         }
-        $fields = &$jsLayout['components']['checkout']['children']['steps']['children']['shipping-step']
-            ['children']['shippingAddress']['children']['shipping-address-fieldset']['children'];
+        $shipping = &$jsLayout['components']['checkout']['children']['steps']['children']['shipping-step']
+            ['children']['shippingAddress'];
+        if (!is_array($shipping)) {
+            return $jsLayout;
+        }
+
+        // Plantilla con las secciones del diseño. Se asigna aquí y no con un "map" de RequireJS para no depender
+        // del orden de los módulos en app/etc/config.php (LeanCommerce_SmartCheckout también reemplaza esta plantilla).
+        $shipping['config']['template'] = 'GDMexico_RedirectCheckout/shipping';
+
+        $fields = &$shipping['children']['shipping-address-fieldset']['children'];
         if (isset($fields['requiere_factura']) && is_array($fields['requiere_factura'])) {
             $fields['requiere_factura']['label'] = __('¿Requieres factura?');
         }

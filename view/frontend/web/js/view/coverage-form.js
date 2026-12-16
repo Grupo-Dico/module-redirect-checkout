@@ -9,9 +9,10 @@ define([
     'GDMexico_RedirectCheckout/js/model/zip-state',
     'GDMexico_RedirectCheckout/js/model/coverage',
     'GDMexico_RedirectCheckout/js/model/address-prefill',
+    'GDMexico_RedirectCheckout/js/model/checkout-coverage',
     'GDMexico_RedirectCheckout/js/action/show-confirm',
     'GDMexico_RedirectCheckout/js/action/show-contact'
-], function (Component, $, $t, zipState, coverage, prefill, showConfirm, showContact) {
+], function (Component, $, $t, zipState, coverage, prefill, checkoutCoverage, showConfirm, showContact) {
     'use strict';
 
     var ZIP_PATTERN = /^\d{5}$/;
@@ -142,12 +143,19 @@ define([
             coverage.consult(this.rcConfig, zip, this.context).done(function (result) {
                 this.result(result);
                 this.validatedZip = zip;
-                if (result.case === '1' && this.context === 'checkout') {
-                    prefill(result);
+                if (this.context === 'checkout') {
+                    checkoutCoverage.result(result.case);
+                    if (result.case === '1') {
+                        prefill(result);
+                    }
                 }
             }.bind(this)).fail(function () {
                 this.result(null);
                 this.error($t('No pudimos consultar tu código postal. Intenta de nuevo.'));
+                if (this.context === 'checkout') {
+                    // Si el servicio falla no se bloquea la captura de la dirección.
+                    checkoutCoverage.result('error');
+                }
             }.bind(this)).always(function () {
                 this.loading(false);
             }.bind(this));
