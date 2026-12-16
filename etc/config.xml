@@ -10,12 +10,13 @@
                 <log_dedupe_minutes>30</log_dedupe_minutes>
                 <rate_limit_per_minute>30</rate_limit_per_minute>
                 <allowed_hosts>*.dico.com.mx,dico.com.mx</allowed_hosts>
+                <host_aliases>test.dico.com.mx|dico.com.mx</host_aliases>
             </general>
             <transfer>
                 <cart_transfer_enabled>1</cart_transfer_enabled>
             </transfer>
             <ui>
-                <home_entry_enabled>1</home_entry_enabled>
+                <home_entry_enabled>0</home_entry_enabled>
                 <indicator_enabled>1</indicator_enabled>
                 <replace_cart_estimation>1</replace_cart_estimation>
             </ui>

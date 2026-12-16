@@ -35,6 +35,10 @@
                     <comment>0 desactiva el límite.</comment>
                     <validate>validate-digits</validate>
                 </field>
+                <field id="host_aliases" translate="label comment" type="textarea" sortOrder="55" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Host equivalente por ambiente</label>
+                    <comment><![CDATA[Una línea por ambiente: <code>host_del_ambiente|host_en_sepomex</code>. Ejemplo: <code>test.dico.com.mx|dico.com.mx</code>. Las URLs de la tabla sepomex son las de producción; sin esta equivalencia, en pruebas ningún CP coincide con el portal actual.]]></comment>
+                </field>
                 <field id="allowed_hosts" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="0" showInStore="0">
                     <label>Hosts permitidos como destino</label>
                     <comment>Lista separada por comas. Admite comodín al inicio, por ejemplo *.dico.com.mx. Vacío permite cualquier host.</comment>

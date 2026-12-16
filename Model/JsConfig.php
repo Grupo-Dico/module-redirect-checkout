@@ -34,7 +34,7 @@ class JsConfig
             return ['enabled' => false];
         }
         $store = $this->storeManager->getStore();
-        $current = PortalKey::parse((string)$store->getBaseUrl(UrlInterface::URL_TYPE_LINK));
+        $current = $this->config->applyHostAlias(PortalKey::parse((string)$store->getBaseUrl(UrlInterface::URL_TYPE_LINK)));
 
         return [
             'enabled' => true,

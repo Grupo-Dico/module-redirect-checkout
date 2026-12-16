@@ -97,9 +97,9 @@ class Transfer implements HttpPostActionInterface
             return $redirect;
         }
 
-        $current = PortalKey::parse(
+        $current = $this->config->applyHostAlias(PortalKey::parse(
             (string)$this->storeManager->getStore()->getBaseUrl(UrlInterface::URL_TYPE_LINK)
-        );
+        ));
         $zone = $current !== null ? $this->labels->zone($current['key'], $current['code']) : '';
         $this->messageManager->addSuccessMessage(
             __('Revisamos tu carrito con los precios y la disponibilidad de la zona %1.', $zone)

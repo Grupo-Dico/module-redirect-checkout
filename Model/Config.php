@@ -83,6 +83,44 @@ class Config
     }
 
     /**
+     * Host de un ambiente (pruebas, local) => host con el que aparece en la tabla sepomex.
+     *
+     * @return array<string,string>
+     */
+    public function hostAliases(): array
+    {
+        $map = [];
+        foreach ($this->lines($this->value('general/host_aliases')) as $line) {
+            $cols = array_map('trim', explode('|', $line));
+            if (count($cols) < 2 || $cols[0] === '' || $cols[1] === '') {
+                continue;
+            }
+            $map[PortalKey::normalizeHost($cols[0])] = PortalKey::normalizeHost($cols[1]);
+        }
+        return $map;
+    }
+
+    /**
+     * Portal actual con el host traducido según host_aliases. Conserva raw_host (el host real del ambiente)
+     * para armar URLs de navegación dentro del mismo sitio.
+     *
+     * @param array|null $portal Resultado de PortalKey::parse()
+     * @return array|null
+     */
+    public function applyHostAlias(?array $portal): ?array
+    {
+        if ($portal === null) {
+            return null;
+        }
+        $aliases = $this->hostAliases();
+        if (isset($aliases[$portal['host']])) {
+            $portal['host'] = $aliases[$portal['host']];
+            $portal['key'] = $portal['host'] . '/' . $portal['code'];
+        }
+        return $portal;
+    }
+
+    /**
      * host normalizado => [label, phone, whatsapp]
      *
      * @return array<string,array{label:string,phone:string,whatsapp:string}>

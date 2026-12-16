@@ -125,7 +125,7 @@ class Validation implements ValidationInterface
         $zip = trim($zip);
         $store = $this->storeManager->getStore();
         $storeCode = (string)$store->getCode();
-        $current = PortalKey::parse((string)$store->getBaseUrl(UrlInterface::URL_TYPE_LINK));
+        $current = $this->config->applyHostAlias(PortalKey::parse((string)$store->getBaseUrl(UrlInterface::URL_TYPE_LINK)));
         $result = ['case' => self::CASE_UNKNOWN, 'zip' => $zip, 'portal_key' => $current['key'] ?? ''];
 
         if (!preg_match('/^\d{5}$/', $zip) || $current === null) {
