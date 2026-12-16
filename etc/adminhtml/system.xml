@@ -52,22 +52,6 @@
                     <comment>No: el caso 2a se presenta como compra nueva, igual que 2b.</comment>
                 </field>
             </group>
-            <group id="ui" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
-                <label>Presentación</label>
-                <field id="home_entry_enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Mostrar captura de CP en home</label>
-                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                </field>
-                <field id="indicator_enabled" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Mostrar indicador "Entrega en {ciudad}"</label>
-                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                </field>
-                <field id="replace_cart_estimation" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
-                    <label>Reemplazar la estimación de envío del carrito</label>
-                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <comment>Oculta el formulario de estimación nativo y muestra la consulta de cobertura.</comment>
-                </field>
-            </group>
             <group id="contact" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Contacto del portal actual (casos 3 y 4)</label>
                 <field id="phone" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">

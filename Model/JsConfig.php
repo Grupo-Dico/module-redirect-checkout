@@ -12,7 +12,7 @@ use Magento\Framework\UrlInterface;
 use Magento\Store\Model\StoreManagerInterface;
 
 /**
- * Configuración que consume el JavaScript (checkout, carrito y home).
+ * Configuración que consume el JavaScript del checkout.
  */
 class JsConfig
 {
@@ -43,10 +43,6 @@ class JsConfig
             'portalKey' => $current['key'] ?? '',
             'storeCode' => (string)$store->getCode(),
             'transferPath' => 'redirectcheckout/cart/transfer',
-            'homeUrl' => (string)$store->getBaseUrl(UrlInterface::URL_TYPE_LINK),
-            'homeEntry' => $this->config->flag('ui/home_entry_enabled'),
-            'indicator' => $this->config->flag('ui/indicator_enabled'),
-            'replaceCartEstimation' => $this->config->flag('ui/replace_cart_estimation'),
         ];
     }
 }

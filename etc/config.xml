@@ -15,11 +15,6 @@
             <transfer>
                 <cart_transfer_enabled>1</cart_transfer_enabled>
             </transfer>
-            <ui>
-                <home_entry_enabled>0</home_entry_enabled>
-                <indicator_enabled>1</indicator_enabled>
-                <replace_cart_estimation>1</replace_cart_estimation>
-            </ui>
             <maps>
                 <regions_map><![CDATA[dico.com.mx|Centro
 bajio.dico.com.mx|Bajío

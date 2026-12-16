@@ -1,6 +1,6 @@
 /**
- * Bloque "¿Dónde recibirás tus muebles?": captura el CP, consulta la cobertura y muestra el caso 1, 2a, 2b, 3 o 4.
- * Contextos: home, checkout y cart.
+ * Bloque "¿Dónde recibirás tus muebles?" del checkout: captura el CP, consulta la cobertura y muestra
+ * el caso 1, 2a, 2b, 3 o 4.
  */
 define([
     'uiComponent',
@@ -34,7 +34,7 @@ define([
          * @inheritdoc
          */
         initialize: function () {
-            var saved, fromUrl;
+            var saved;
 
             this._super();
 
@@ -53,24 +53,13 @@ define([
             }, this);
 
             saved = zipState.init(this.rcConfig.portalKey);
-            fromUrl = this.zipFromUrl();
-            if (fromUrl) {
-                this.zip(fromUrl);
-            } else if (saved && saved.zip) {
+            if (saved && saved.zip) {
                 this.zip(saved.zip);
             }
-
-            if (this.context === 'cart') {
-                $('body').toggleClass('redirect-checkout-replace-estimation', !!this.rcConfig.replaceCartEstimation);
-            }
-            if (this.context === 'checkout') {
-                this.bindFormPostcode();
-            }
-            if (this.zip() && (this.context !== 'home' || fromUrl)) {
+            this.bindFormPostcode();
+            // CP consultado antes en este portal: se revalida al entrar (CA02).
+            if (this.zip()) {
                 this.consult();
-            }
-            if (this.context === 'home' && window.location.hash === '#cambiar-cp') {
-                this.focusInput();
             }
 
             return this;
@@ -88,11 +77,7 @@ define([
         isVisible: function () {
             var quoteData = (window.checkoutConfig || {}).quoteData || {};
 
-            if (!this.rcConfig.enabled) {
-                return false;
-            }
-
-            return !(this.context === 'checkout' && parseInt(quoteData.is_virtual, 10) === 1);
+            return !!this.rcConfig.enabled && parseInt(quoteData.is_virtual, 10) !== 1;
         },
 
         caseIs: function (id) {
@@ -143,19 +128,15 @@ define([
             coverage.consult(this.rcConfig, zip, this.context).done(function (result) {
                 this.result(result);
                 this.validatedZip = zip;
-                if (this.context === 'checkout') {
-                    checkoutCoverage.result(result.case);
-                    if (result.case === '1') {
-                        prefill(result);
-                    }
+                checkoutCoverage.result(result.case);
+                if (result.case === '1') {
+                    prefill(result);
                 }
             }.bind(this)).fail(function () {
                 this.result(null);
                 this.error($t('No pudimos consultar tu código postal. Intenta de nuevo.'));
-                if (this.context === 'checkout') {
-                    // Si el servicio falla no se bloquea la captura de la dirección.
-                    checkoutCoverage.result('error');
-                }
+                // Si el servicio falla no se bloquea la captura de la dirección.
+                checkoutCoverage.result('error');
             }.bind(this)).always(function () {
                 this.loading(false);
             }.bind(this));
@@ -186,14 +167,6 @@ define([
             })();
         },
 
-        /**
-         * CP en la URL (?cp=12345), usado al llegar desde otro portal.
-         */
-        zipFromUrl: function () {
-            var match = /[?&]cp=(\d{5})(?:&|#|$)/.exec(window.location.search);
-
-            return match ? match[1] : '';
-        },
 
         /**
          * Si el usuario cambia el CP del formulario de dirección, se vuelve a consultar.

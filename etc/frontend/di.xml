@@ -8,9 +8,4 @@
             </argument>
         </arguments>
     </type>
-    <type name="GDMexico\RedirectCheckout\Block\Widget">
-        <arguments>
-            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
-        </arguments>
-    </type>
 </config>

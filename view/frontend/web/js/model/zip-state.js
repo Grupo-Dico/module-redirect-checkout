@@ -1,6 +1,6 @@
 /**
- * Estado del CP validado. Se guarda en localStorage con la clave del portal para no mezclar
- * datos entre store codes del mismo host.
+ * CP consultado en el checkout. Se guarda en localStorage con la clave del portal para no mezclar
+ * datos entre store codes del mismo host y revalidarlo al volver al checkout.
  */
 define(['ko'], function (ko) {
     'use strict';

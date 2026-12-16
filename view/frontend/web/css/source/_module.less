@@ -77,15 +77,6 @@
     margin: 12px 0;
 }
 
-.redirect-checkout-indicator {
-    font-size: 1.3rem;
-    padding: 6px 15px;
-    text-align: right;
-
-    &__sep {
-        margin: 0 4px;
-    }
-}
 
 .redirect-checkout-modal {
     .redirect-checkout-contact__list {
@@ -105,29 +96,10 @@
     }
 }
 
-// Carrito: oculta la estimación nativa (se conserva en el DOM porque cart/shipping.phtml
-// define window.checkoutConfig, necesario para los totales).
-.redirect-checkout-replace-estimation {
-    .cart-summary #block-shipping #block-summary {
-        display: none;
-    }
-}
 
 // Secciones del checkout (diseño DW-416): encabezado "2 Dirección de entrega" dentro del paso de envío.
 .checkout-index-index li#shipping .redirect-checkout-step-title {
     margin: 20px -10px 15px;
 }
 
-// Captura en home: ancho contenido, alineado con el contenido de la página.
-.redirect-checkout-coverage--home {
-    box-sizing: border-box;
-    margin: 20px auto;
-    max-width: 640px;
-    padding: 0 15px;
-}
 
-.redirect-checkout-indicator {
-    box-sizing: border-box;
-    margin: 0 auto;
-    max-width: 1280px;
-}

@@ -28,9 +28,7 @@ class Validation implements ValidationInterface
     public const CASE_UNKNOWN = '4';
 
     private const CONTEXTS = [
-        self::CONTEXT_HOME,
         self::CONTEXT_CHECKOUT,
-        self::CONTEXT_CART,
         self::CONTEXT_SAVED_ADDRESS,
     ];
 

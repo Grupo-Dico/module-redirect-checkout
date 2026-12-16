@@ -1,5 +1,5 @@
 /**
- * Consulta de cobertura compartida por home, checkout, carrito y dirección guardada.
+ * Consulta de cobertura del checkout (dirección nueva y dirección guardada).
  */
 define([
     'jquery',

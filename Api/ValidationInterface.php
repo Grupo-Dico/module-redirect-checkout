@@ -10,9 +10,7 @@ namespace GDMexico\RedirectCheckout\Api;
 
 interface ValidationInterface
 {
-    public const CONTEXT_HOME = 'home';
     public const CONTEXT_CHECKOUT = 'checkout';
-    public const CONTEXT_CART = 'cart';
     public const CONTEXT_SAVED_ADDRESS = 'saved_address';
 
     /**
@@ -22,7 +20,7 @@ interface ValidationInterface
      * asociativos en listas y perdería los nombres de los campos.
      *
      * @param string $zip
-     * @param string $context home|checkout|cart|saved_address
+     * @param string $context checkout|saved_address
      * @return string
      * @throws \Magento\Framework\Webapi\Exception
      */

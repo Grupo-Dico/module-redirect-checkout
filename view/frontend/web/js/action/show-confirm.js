@@ -25,9 +25,7 @@ define([
     }
 
     function goToPortal(result) {
-        var url = result.target.url + (result.target.url.indexOf('?') === -1 ? '?' : '&') + 'cp=' + encodeURIComponent(result.zip);
-
-        window.location.assign(url);
+        window.location.assign(result.target.url);
     }
 
     /**
