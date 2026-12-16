@@ -1,5 +1,6 @@
 /**
- * Con "Bloquear envío sin cobertura" activo, no deja avanzar a Método de envío si el CP no es caso 1.
+ * Expone rcLayout para la plantilla de envío y, con "Bloquear envío sin cobertura" activo,
+ * no deja avanzar a Método de envío si el CP no es caso 1.
  */
 define([
     'Magento_Checkout/js/model/quote',
@@ -11,6 +12,9 @@ define([
 
     return function (target) {
         return target.extend({
+            /** Secciones del diseño DW-416 en la plantilla de envío. */
+            rcLayout: !!((window.checkoutConfig || {}).redirectCheckout || {}).enabled,
+
             /**
              * @return {Boolean}
              */

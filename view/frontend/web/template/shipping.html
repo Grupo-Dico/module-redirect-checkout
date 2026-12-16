@@ -1,0 +1,106 @@
+<!--
+/**
+ * @author GDMexico Team
+ * @package GDMexico_RedirectCheckout
+ *
+ * Basada en LeanCommerce_SmartCheckout/template/shipping.html (mismas regiones).
+ * Con el módulo activo (rcLayout) usa las secciones del diseño DW-416:
+ * 1 Datos de contacto, 2 Dirección de entrega, 3 Método de envío.
+ */
+-->
+<li id="shipping" class="checkout-shipping-address" data-bind="fadeVisible: visible()">
+    <if args="rcLayout">
+        <div class="step-title">
+            <span class="red">1</span>
+            <span data-role="title">Datos de contacto</span>
+        </div>
+    </if>
+    <ifnot args="rcLayout">
+        <div class="step-title">
+            <span class="red">1</span>
+            <span translate="'Shipping Address'" data-role="title"></span>
+        </div>
+    </ifnot>
+    <div id="checkout-step-shipping"
+         class="step-content"
+         data-role="content">
+        <each if="!quoteIsVirtual" args="getRegion('customer-email')" render=""></each>
+        <if args="rcLayout">
+            <div class="step-title redirect-checkout-step-title">
+                <span class="red">2</span>
+                <span>Dirección de entrega</span>
+            </div>
+        </if>
+        <each args="getRegion('address-list')" render=""></each>
+        <each args="getRegion('address-list-additional-addresses')" render=""></each>
+        <!-- Address form pop up -->
+        <if args="!isFormInline">
+            <div class="new-address-popup">
+                <button type="button"
+                        class="action action-show-popup"
+                        click="showFormPopUp"
+                        visible="!isNewAddressAdded()">
+                    <span translate="'New Address'"></span>
+                </button>
+            </div>
+            <div id="opc-new-shipping-address"
+                 visible="isFormPopUpVisible()"
+                 render="shippingFormTemplate"></div>
+        </if>
+        <each args="getRegion('before-form')" render=""></each>
+        <!-- Inline address form -->
+        <render if="isFormInline" args="shippingFormTemplate"></render>
+    </div>
+</li>
+<!--Shipping method template-->
+<li id="opc-shipping_method"
+    class="checkout-shipping-method"
+    data-bind="fadeVisible: visible(), blockLoader: isLoading"
+    role="presentation">
+    <div class="checkout-shipping-method">
+        <if args="rcLayout">
+            <div class="step-title">
+                <span class="red">3</span>
+                <span data-role="title">Método de envío</span>
+            </div>
+        </if>
+        <ifnot args="rcLayout">
+            <div class="step-title">
+                <span class="red">2</span>
+                <span translate="'Shipping Methods'" data-role="title"></span>
+            </div>
+        </ifnot>
+        <each args="getRegion('before-shipping-method-form')" render=""></each>
+        <div id="checkout-step-shipping_method"
+             class="step-content"
+             data-role="content"
+             role="tabpanel"
+             aria-hidden="false">
+            <form id="co-shipping-method-form"
+                  class="form methods-shipping"
+                  if="rates().length"
+                  submit="setShippingInformation"
+                  novalidate="novalidate">
+                <render args="shippingMethodListTemplate"></render>
+                <div id="onepage-checkout-shipping-method-additional-load">
+                    <each args="getRegion('shippingAdditional')" render=""></each>
+                </div>
+                <div role="alert"
+                     if="errorValidationMessage().length"
+                     class="message notice">
+                    <span text="errorValidationMessage()"></span>
+                </div>
+                <div class="actions-toolbar" id="shipping-method-buttons-container">
+                    <div class="primary">
+                        <button data-role="opc-continue" type="submit" class="button action continue primary">
+                            <span translate="'Next'"></span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <div class="no-quotes-block"
+                 ifnot="rates().length > 0"
+                 translate="'Sorry, no quotes are available for this order at this time'"></div>
+        </div>
+    </div>
+</li>

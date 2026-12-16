@@ -9,6 +9,8 @@
             <module name="Magento_Webapi"/>
             <module name="LeanCommerce_Sepomex"/>
             <module name="GDMexico_RestrictedShipping"/>
+            <module name="LeanCommerce_CustomCheckout"/>
+            <module name="LeanCommerce_SmartCheckout"/>
         </sequence>
     </module>
 </config>

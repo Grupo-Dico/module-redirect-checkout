@@ -13,4 +13,9 @@
                 type="GDMexico\RedirectCheckout\Plugin\ShippingGuard"
                 sortOrder="50"/>
     </type>
+    <type name="Magento\Checkout\Block\Checkout\LayoutProcessor">
+        <plugin name="gdmexico_redirect_checkout_layout"
+                type="GDMexico\RedirectCheckout\Plugin\Checkout\LayoutProcessorPlugin"
+                sortOrder="100"/>
+    </type>
 </config>
